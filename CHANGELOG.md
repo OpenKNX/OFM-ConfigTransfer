@@ -10,6 +10,8 @@
   * Export: Zeile `#hw=0x<HW-ID>` des gewählten Geräts
   * Import: Port eines anderen Geräts über den Port-Namen, Auswahllisten über die kürzere Liste des gewählten Geräts, festgelegte Einstellungen mit dem Wert des Geräts; Hinweis für jeden angepassten Wert, Warnung für jeden auf dem Gerät nicht möglichen Wert
   * Port-Familien einer weiteren Port-Liste (`list`, z. B. Eingänge): Zuordnung über die Namen dieser Liste
+  * Kürzere Liste, die erst das Produkt zum Parameter eines geteilten Moduls einbindet (nicht unter den Parametern des Moduls): Import setzt sie über ihren Namen; fehlt sie im Gerät, eine Warnung; lässt das Gerät sie nicht schreiben, ein Fehler
+  * Export: ein Parameter, den das gewählte Gerät über seine kürzere Liste zeigt, kommt auch bei der Auswahl „Standard (aktive mit individuellem Wert)“ mit, solange diese Liste aktiv ist
   * Ohne `uctHardware` unverändert
 * Quality: Testfälle für gerätespezifische Parameter (`test/ConfigTransfer.hardware.test.js`, Testmodul `HWM`)
 * Dokumentation: Fix Einrückung in Readme 

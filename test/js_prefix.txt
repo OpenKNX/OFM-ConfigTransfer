@@ -69,12 +69,12 @@ var uctChannelParams = {
         "version": 0x01,
         "channels": 2,
         "share":{
-            "names": ["HardwareSelect", "RelayPortHW1", "RelayPortHW2", "RelayPortHW3", "RelayCount", "RelayCountF0", "LedFunc", "Limit:1", "Limit:2"],
-            "defaults": [0, 15, 15, 15, 0, 0, 0, 8, 8],
+            "names": ["HardwareSelect", "RelayPortHW1", "RelayPortHW2", "RelayPortHW3", "RelayCount", "RelayCountF0", "LedFunc", "Limit:1", "Limit:2", "Mode", "Speed"],
+            "defaults": [0, 15, 15, 15, 0, 0, 0, 8, 8, 2, 0],
         },
         "templ":{
-            "names": ["c~PortHW1", "c~PortHW2", "c~PortHW3", "c~PortHW4", "c~EffectF0:1", "c~EffectF0:2", "c~Effect:1", "c~Effect:2"],
-            "defaults": [15, 15, 15, 15, 0, 0, 0, 0],
+            "names": ["c~PortHW1", "c~PortHW2", "c~PortHW3", "c~PortHW4", "c~EffectF0:1", "c~EffectF0:2", "c~Effect:1", "c~Effect:2", "c~Level"],
+            "defaults": [15, 15, 15, 15, 0, 0, 0, 0, 2],
         },
     },
 };

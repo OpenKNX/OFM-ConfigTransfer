@@ -23,6 +23,8 @@ const hardwareMap = {
     filters: [
         { carrier: "^RelayCount$", slots: { 8448: 0 }, values: { 0: [0, 1] } },
         { carrier: "^c~Effect$", slots: { 8448: 0 }, values: { 0: [0, 1, 2] } },
+        // short list outside the module's parameters (the product includes the filter, e.g. for a carrier of a shared module)
+        { carrier: "^Mode$", slots: { 8448: 0 }, values: { 0: [0, 1] } },
     ],
     fixes: [
         { ref: "^REF_HWM_LedFunc99\\d\\d$", values: { 4880: 3, 8448: 5 } },
@@ -44,11 +46,28 @@ function importLine(channel, content) {
 
 beforeEach(() => {
     global.uctHardware = hardwareMap;
-    // all parameters of the test module back to default
+    // all parameters of the test module back to default (no board selected: the import is not adapted)
+    select(0);
     importLine(0, "");
     importLine(1, "");
-    select(0);
 });
+
+// device that refuses an unknown parameter name, as the device object of the application does
+function withStrictNames(fn) {
+    const loose = device.getParameterByName;
+    device.getParameterByName = function (name) {
+        const p = this.parameters[name.split(":")[0]];
+        if (!p) {
+            throw new Error("unknown parameter " + name);
+        }
+        return p;
+    };
+    try {
+        return fn();
+    } finally {
+        device.getParameterByName = loose;
+    }
+}
 
 afterAll(() => {
     delete global.uctHardware;
@@ -214,6 +233,221 @@ describe("uctHardwareAdapt: filtered lists", () => {
         importLine(0, "#hw=0x2100§RelayCount=3");
         expect(value("HWM_RelayCount")).toBe(3);
         expect(value("HWM_RelayCountF0")).toBe(0);
+    });
+});
+
+describe("uctHardwareAdapt: short list outside the module's parameters", () => {
+    // HWM_ModeF0 exists in the device but not in the parameter names of the module; HWM_SpeedF0 exists nowhere
+    beforeEach(() => {
+        device.parameters["HWM_ModeF0"] = { value: 0, parameterRefId: "REF_HWM_ModeF09901", name: "HWM_ModeF0" };
+        device.byId["REF_HWM_ModeF09901"] = device.parameters["HWM_ModeF0"];
+    });
+    afterAll(() => {
+        delete device.parameters["HWM_ModeF0"];
+        delete device.byId["REF_HWM_ModeF09901"];
+    });
+    it("writes the value into the short list by name", () => {
+        select(8448);
+        const msg = importLine(0, "#hw=0x1310§Mode=1");
+        expect(value("HWM_ModeF0")).toBe(1);
+        expect(value("HWM_Mode")).toBe(1);
+        expect(msg).not.toContain("[WARN]");
+    });
+    it("keeps the value of the short list when it lacks the imported value and the carrier default", () => {
+        select(8448);
+        device.parameters["HWM_ModeF0"].value = 1;
+        const msg = importLine(0, "#hw=0x1310§Mode=3");
+        expect(value("HWM_ModeF0")).toBe(1);
+        expect(value("HWM_Mode")).toBe(1);
+        expect(msg.split("\n")[0]).toBe("HWM/0 Import [ >>> Warnungen beachten! <<< ]");
+        expect(msg).toContain("[WARN] Mode=3 gibt es auf Board C nicht: 1 gesetzt");
+    });
+    it("sets the carrier default when the short list lacks the imported value but has the default", () => {
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: [{ carrier: "^Mode$", slots: { 8448: 0 }, values: { 0: [0, 1, 2] } }],
+        });
+        select(8448);
+        const msg = importLine(0, "#hw=0x1310§Mode=3");
+        expect(value("HWM_ModeF0")).toBe(2);
+        expect(value("HWM_Mode")).toBe(2);
+        expect(msg).toContain("[WARN] Mode=3 gibt es auf Board C nicht: 2 gesetzt");
+    });
+    it("warns when the short list is missing in the device", () => {
+        // only this filter: the header then counts this one warning
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: [{ carrier: "^Speed$", slots: { 8448: 0 }, values: { 0: [0, 1] } }],
+        });
+        select(8448);
+        const msg = importLine(0, "#hw=0x1310§Speed=1");
+        expect(value("HWM_Speed")).toBe(1);
+        expect(msg.split("\n")[0]).toBe("HWM/0 Import [ >>> Warnungen beachten! <<< ]");
+        expect(msg).toContain("[WARN] Speed=1: Liste HWM_SpeedF0 fehlt, Wert nicht sicher übertragen");
+    });
+    it("warns when the device refuses the name of the short list", () => {
+        // only this filter: the header then counts this one warning
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: [{ carrier: "^Speed$", slots: { 8448: 0 }, values: { 0: [0, 1] } }],
+        });
+        select(8448);
+        const msg = withStrictNames(() => importLine(0, "#hw=0x1310§Speed=1"));
+        expect(value("HWM_Speed")).toBe(1);
+        expect(msg.split("\n")[0]).toBe("HWM/0 Import [ >>> Warnungen beachten! <<< ]");
+        expect(msg).toContain("[WARN] Speed=1: Liste HWM_SpeedF0 fehlt, Wert nicht sicher übertragen");
+    });
+    it("leaves carriers and short lists alone when a merge import does not name them", () => {
+        select(8448);
+        device.parameters["HWM_ModeF0"].value = 1;
+        device.getParameterByName("HWM_Mode").value = 1;
+        device.getParameterByName("HWM_RelayCount").value = 1;
+        device.getParameterByName("HWM_RelayCountF0").value = 1;
+        const msg = importLine(0, "!merge§LedFunc=5");
+        expect(value("HWM_ModeF0")).toBe(1);
+        expect(value("HWM_Mode")).toBe(1);
+        expect(value("HWM_RelayCount")).toBe(1);
+        expect(value("HWM_RelayCountF0")).toBe(1);
+        expect(msg).not.toContain("[WARN]");
+    });
+    it("writes the short list of the target channel by name", () => {
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: [{ carrier: "^c~Level$", slots: { 8448: 0 }, values: { 0: [0, 1] } }],
+        });
+        device.parameters["HWM_c1LevelF0"] = { value: 0, parameterRefId: "REF_HWM_c1LevelF09901", name: "HWM_c1LevelF0" };
+        device.parameters["HWM_c2LevelF0"] = { value: 0, parameterRefId: "REF_HWM_c2LevelF09901", name: "HWM_c2LevelF0" };
+        try {
+            select(8448);
+            const msg = withStrictNames(() => importLine(2, "#hw=0x1310§c~Level=1"));
+            expect(value("HWM_c2LevelF0")).toBe(1);
+            expect(value("HWM_c2Level")).toBe(1);
+            expect(value("HWM_c1LevelF0")).toBe(0);
+            expect(msg).not.toContain("[WARN]");
+        } finally {
+            delete device.parameters["HWM_c1LevelF0"];
+            delete device.parameters["HWM_c2LevelF0"];
+        }
+    });
+    it("reports a short list the device does not let write as an error and writes the carrier", () => {
+        const list = { parameterRefId: "REF_HWM_ModeF09901", name: "HWM_ModeF0" };
+        Object.defineProperty(list, "value", { get: () => 0, set: () => { throw new Error("read-only"); } });
+        device.parameters["HWM_ModeF0"] = list;
+        select(8448);
+        const msg = importLine(0, "#hw=0x1310§Mode=1");
+        expect(value("HWM_Mode")).toBe(1);
+        expect(msg.split("\n")[0]).toBe("HWM/0 Import [ >>> FEHLER! <<< ]");
+        expect(msg).toContain("[FEHLER] HWM_ModeF0=1 > Error: read-only");
+    });
+    it("leaves the short list alone on a board without it", () => {
+        select(4880);
+        importLine(0, "#hw=0x2100§Mode=3");
+        expect(value("HWM_Mode")).toBe(3);
+        expect(value("HWM_ModeF0")).toBe(0);
+    });
+});
+
+describe("export of a carrier shown through its short list", () => {
+    // only parameters marked active are exported (includeHidden off); the mock has no isActive of its own
+    function inactiveAll() {
+        Object.keys(device.parameters).forEach((n) => { delete device.parameters[n].isActive; });
+    }
+    function exportShare() {
+        return cts.uctExportModuleChannelToString(device, "HWM", 0, "name", false, false, false);
+    }
+    beforeEach(() => {
+        inactiveAll();
+        device.parameters["HWM_ModeF0"] = { value: 0, parameterRefId: "REF_HWM_ModeF09901", name: "HWM_ModeF0", isActive: true };
+        device.getParameterByName("HWM_Mode").value = 0; // carrier: default 2, inactive on board C
+    });
+    afterAll(() => {
+        inactiveAll();
+        delete device.parameters["HWM_ModeF0"];
+        delete device.parameters["HWM_SpeedF0"];
+    });
+    it("exports the carrier whose short list is active on the selected board", () => {
+        select(8448);
+        expect(exportShare()).toBe(head + "0§#hw=0x2100§Mode=0" + tail);
+    });
+    it("leaves the carrier out when its short list is inactive", () => {
+        select(8448);
+        device.parameters["HWM_ModeF0"].isActive = false;
+        expect(exportShare()).toBe(head + "0§#hw=0x2100" + tail);
+    });
+    it("leaves the carrier out on a board that shows the carrier itself", () => {
+        select(4880);
+        expect(exportShare()).toBe(head + "0§#hw=0x1310" + tail);
+    });
+    it("leaves out an inactive parameter without filter, also when a list of that name is active", () => {
+        select(8448);
+        device.getParameterByName("HWM_Mode").value = 2;
+        device.getParameterByName("HWM_Speed").value = 1;
+        device.parameters["HWM_SpeedF0"] = { value: 1, parameterRefId: "REF_HWM_SpeedF09901", name: "HWM_SpeedF0", isActive: true };
+        expect(exportShare()).toBe(head + "0§#hw=0x2100" + tail);
+        delete device.parameters["HWM_SpeedF0"];
+    });
+    it("exports without error when the device refuses the name of a short list", () => {
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: hardwareMap.filters.concat([{ carrier: "^Speed$", slots: { 8448: 0 }, values: { 0: [0, 1] } }]),
+        });
+        select(8448);
+        device.getParameterByName("HWM_Speed").value = 1;
+        expect(withStrictNames(() => exportShare())).toBe(head + "0§#hw=0x2100§Mode=0" + tail);
+    });
+    it("exports the carrier when a later filter of the same carrier has the active short list", () => {
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: hardwareMap.filters.concat([{ carrier: "^Mode$", slots: { 8448: 1 }, values: { 1: [0, 2] } }]),
+        });
+        select(8448);
+        device.parameters["HWM_ModeF0"].isActive = false;
+        device.parameters["HWM_ModeF1"] = { value: 0, parameterRefId: "REF_HWM_ModeF19901", name: "HWM_ModeF1", isActive: true };
+        try {
+            expect(exportShare()).toBe(head + "0§#hw=0x2100§Mode=0" + tail);
+        } finally {
+            delete device.parameters["HWM_ModeF1"];
+        }
+    });
+    it("exports the carrier when the device refuses the first short list and a later one is active", () => {
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: hardwareMap.filters.concat([{ carrier: "^Mode$", slots: { 8448: 1 }, values: { 1: [0, 2] } }]),
+        });
+        select(8448);
+        delete device.parameters["HWM_ModeF0"];
+        device.parameters["HWM_ModeF1"] = { value: 0, parameterRefId: "REF_HWM_ModeF19901", name: "HWM_ModeF1", isActive: true };
+        try {
+            expect(withStrictNames(() => exportShare())).toBe(head + "0§#hw=0x2100§Mode=0" + tail);
+        } finally {
+            delete device.parameters["HWM_ModeF1"];
+        }
+    });
+    it("exports the carrier of a channel whose short list of that channel is active", () => {
+        global.uctHardware = Object.assign({}, hardwareMap, {
+            filters: [{ carrier: "^c~Level$", slots: { 8448: 0 }, values: { 0: [0, 1] } }],
+        });
+        device.parameters["HWM_c1LevelF0"] = { value: 0, parameterRefId: "REF_HWM_c1LevelF09901", name: "HWM_c1LevelF0", isActive: true };
+        try {
+            select(8448);
+            device.getParameterByName("HWM_c1Level").value = 0;
+            expect(withStrictNames(() => cts.uctExportModuleChannelToString(device, "HWM", 1, "name", false, false, false)))
+                .toBe(head + "1§#hw=0x2100§c~Level=0" + tail);
+        } finally {
+            delete device.parameters["HWM_c1LevelF0"];
+        }
+    });
+    it("exports the carrier next to a short list of the module", () => {
+        select(8448);
+        device.getParameterByName("HWM_Mode").value = 2;
+        device.getParameterByName("HWM_RelayCount").value = 1;
+        device.getParameterByName("HWM_RelayCountF0").value = 1;
+        device.getParameterByName("HWM_RelayCountF0").isActive = true;
+        expect(exportShare()).toBe(head + "0§#hw=0x2100§RelayCount=1§RelayCountF0=1" + tail);
+    });
+    it("takes the value to a board without the short list", () => {
+        select(8448);
+        const line = exportShare();
+        select(0);
+        importLine(0, "");
+        expect(value("HWM_Mode")).toBe(2);
+        select(4880);
+        const msg = cts.uctImportModuleChannelFromString(device, null, 0, line, 7);
+        expect(value("HWM_Mode")).toBe(0);
+        expect(msg.split("\n")[0]).toBe("HWM/0 Import [OK]");
     });
 });
 

@@ -159,6 +159,7 @@ function uctExportModuleChannelToStrings(device, module, channel, keyFormat, exp
     var result = [];
     var errors = [];
     var exportValues = {};
+    var selected = uctHardwareSelected(device);
     for (var i = 0; i < params.names.length; i++) {
 
         /* compact or human readable output */
@@ -169,7 +170,7 @@ function uctExportModuleChannelToStrings(device, module, channel, keyFormat, exp
             var paramFullName = module + "_" + paramNameDef[0].replace('~', channel);
             var paramObj = uctGetDeviceParameter(device, paramFullName, (paramNameDef.length>1) ? parseInt(paramNameDef[1]) : 1);
 
-            if (exportHidden || paramObj.isActive) {
+            if (exportHidden || paramObj.isActive || uctHardwareFilterActive(device, module, channel, params.names[i], selected)) {
                 var paramValue = paramObj.value;
                 if (exportDefault || paramValue != params.defaults[i]) {
                     result.push(paramKey + "=" + uctSerializeParamValue(paramValue));
@@ -849,7 +850,7 @@ function uctHardwareAdapt(device, module, channel, params, newValues, importCont
     }
     uctHardwarePorts(params, newValues, selected, sourceHwId, result);
     if (selected.board) {
-        uctHardwareFilters(params, newValues, selected, result);
+        uctHardwareFilters(device, module, channel, params, newValues, selected, result);
         uctHardwareFixes(device, module, channel, params, newValues, selected, result);
     }
 }
@@ -949,8 +950,10 @@ function uctHardwarePorts(params, newValues, selected, sourceHwId, result) {
     }
 }
 
-/* filtered list: the selected board shows the short list <carrier>F<slot>, which writes the carrier; both get the value */
-function uctHardwareFilters(params, newValues, selected, result) {
+/* filtered list: the selected board shows the short list <carrier>F<slot>, which writes the carrier; both get the value.
+ * A short list outside the module's parameters (a product includes the filter for a carrier of a shared module) is
+ * written by name in the device; without it its <Assign> would copy its old value back into the carrier. */
+function uctHardwareFilters(device, module, channel, params, newValues, selected, result) {
     var filters = uctHardware.filters || [];
     for (var f = 0; f < filters.length; f++) {
         var targetSlot = filters[f].slots[selected.hwId];
@@ -969,7 +972,11 @@ function uctHardwareFilters(params, newValues, selected, result) {
             done[base] = true;
             var listName = base + "F" + targetSlot;
             var listIndex = uctHardwareIndex(params, listName);
-            if (newValues[i] == null || listIndex < 0) {
+            if (newValues[i] == null) {
+                continue;
+            }
+            if (listIndex < 0) {
+                uctHardwareFilterByName(device, module, channel, params, newValues, i, base, listName, allowed, selected, result);
                 continue;
             }
             if (uctHardwareContains(allowed, newValues[i])) {
@@ -983,6 +990,65 @@ function uctHardwareFilters(params, newValues, selected, result) {
                 uctHardwareSetAll(params, newValues, base, fallback);
             }
         }
+    }
+}
+
+/**
+ * A carrier the selected board shows through its short list: the carrier itself is inactive there, the export still needs
+ * its value (the list has no memory and an import on another board knows only the carrier).
+ * @returns {boolean} - true when a filter of the selected board names this carrier and its list <carrier>F<slot> is active
+ */
+function uctHardwareFilterActive(device, module, channel, paramName, selected) {
+    if (!selected) {
+        return false;
+    }
+    var filters = uctHardware.filters || [];
+    var base = uctHardwareBaseName(paramName);
+    for (var f = 0; f < filters.length; f++) {
+        var slot = filters[f].slots[selected.hwId];
+        if (slot === undefined || !new RegExp(filters[f].carrier).test(base)) {
+            continue;
+        }
+        try {
+            var list = device.getParameterByName(module + "_" + (base + "F" + slot).replace("~", channel));
+            if (list && list.isActive) {
+                return true;
+            }
+        } catch (e) {
+            // the device does not know the list: the carrier is not shown through it
+        }
+    }
+    return false;
+}
+
+/* short list in the device only: the value when the list has it; else the carrier default when the list has that, else the
+ * value the list holds (its own default is not known here) */
+function uctHardwareFilterByName(device, module, channel, params, newValues, i, base, listName, allowed, selected, result) {
+    var fullName = module + "_" + listName.replace("~", channel);
+    var list = null;
+    try {
+        list = device.getParameterByName(fullName);
+    } catch (e) {
+        list = null;
+    }
+    if (!list) {
+        result.lines.push("[WARN] " + base + "=" + newValues[i] + ": Liste " + fullName + " fehlt, Wert nicht sicher übertragen");
+        result.warnings++;
+        return;
+    }
+    var value = newValues[i];
+    if (!uctHardwareContains(allowed, value)) {
+        value = uctHardwareContains(allowed, params.defaults[i]) ? params.defaults[i] : list.value;
+        result.lines.push("[WARN] " + base + "=" + newValues[i] + " gibt es auf " + uctHardwareBoardName(selected.board) + " nicht: " + value + " gesetzt");
+        result.warnings++;
+        uctHardwareSetAll(params, newValues, base, value);
+    }
+    try {
+        list.value = (typeof list.value == "number") ? parseFloat(value) : value;
+    } catch (e) {
+        Log.error("Failed writing " + fullName + ": " + e + ":" + e.message);
+        result.lines.push("[FEHLER] " + fullName + "=" + value + " > " + e + ":" + e.message);
+        result.errors++;
     }
 }
 
