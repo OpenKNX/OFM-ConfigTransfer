@@ -359,7 +359,7 @@ function uctParseHeader(headerStr) {
 
     /* check channel */
     var headerChannel = path[2];
-    if (headerChannel!="*" && (headerChannel=="" || isNaN(headerChannel) || headerChannel <0 || headerChannel >99)) {
+    if (headerChannel!="*" && (headerChannel=="" || isNaN(headerChannel) || headerChannel <0 || headerChannel >199)) {
         throw new Error('Ungültige Kanal-Definition! Erlaubte Werte 0 bis 99 oder *, aber "' + headerChannel + '" gefunden!');
     }
     header.channel = headerChannel;
@@ -468,7 +468,7 @@ function uctImportModuleChannelFromString(device, module, channel, exportStr, im
 
 
     /* allow channel auto-selection from export-string */
-    if (channel == 100) {
+    if (channel == 200) {
         if (isNaN(header.channel)) {
             throw new Error('Keine explizite Kanal-Definition im Transfer-String!');
         }
