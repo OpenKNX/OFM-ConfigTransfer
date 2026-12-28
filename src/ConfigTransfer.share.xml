@@ -49,7 +49,7 @@
               <ParameterType Id="%AID%_PT-ImportTarget" Name="ImportTarget">
                 <TypeRestriction Base="Value" SizeInBit="8">
                   <Enumeration Value="255" Id="%ENID%" Text="Bitte wählen..."                      />
-                  <Enumeration Value="100" Id="%ENID%" Text="automatisch aus Export übernehmen"    />
+                  <Enumeration Value="200" Id="%ENID%" Text="automatisch aus Export übernehmen"    />
                   <Enumeration   Value="0" Id="%ENID%" Text="Basiseinstellungen (kanalunabhängig)" />
                   <Enumeration   Value="1" Id="%ENID%" Text="1" />
                   <Enumeration   Value="2" Id="%ENID%" Text="2" />
@@ -150,6 +150,106 @@
                   <Enumeration  Value="97" Id="%ENID%" Text="97" />
                   <Enumeration  Value="98" Id="%ENID%" Text="98" />
                   <Enumeration  Value="99" Id="%ENID%" Text="99" />
+                  <Enumeration  Value="100" Id="%ENID%" Text="100" />
+                  <Enumeration  Value="101" Id="%ENID%" Text="101" />
+                  <Enumeration  Value="102" Id="%ENID%" Text="102" />
+                  <Enumeration  Value="103" Id="%ENID%" Text="103" />
+                  <Enumeration  Value="104" Id="%ENID%" Text="104" />
+                  <Enumeration  Value="105" Id="%ENID%" Text="105" />
+                  <Enumeration  Value="106" Id="%ENID%" Text="106" />
+                  <Enumeration  Value="107" Id="%ENID%" Text="107" />
+                  <Enumeration  Value="108" Id="%ENID%" Text="108" />
+                  <Enumeration  Value="109" Id="%ENID%" Text="109" />
+                  <Enumeration  Value="110" Id="%ENID%" Text="110" />
+                  <Enumeration  Value="111" Id="%ENID%" Text="111" />
+                  <Enumeration  Value="112" Id="%ENID%" Text="112" />
+                  <Enumeration  Value="113" Id="%ENID%" Text="113" />
+                  <Enumeration  Value="114" Id="%ENID%" Text="114" />
+                  <Enumeration  Value="115" Id="%ENID%" Text="115" />
+                  <Enumeration  Value="116" Id="%ENID%" Text="116" />
+                  <Enumeration  Value="117" Id="%ENID%" Text="117" />
+                  <Enumeration  Value="118" Id="%ENID%" Text="118" />
+                  <Enumeration  Value="119" Id="%ENID%" Text="119" />
+                  <Enumeration  Value="120" Id="%ENID%" Text="120" />
+                  <Enumeration  Value="121" Id="%ENID%" Text="121" />
+                  <Enumeration  Value="122" Id="%ENID%" Text="122" />
+                  <Enumeration  Value="123" Id="%ENID%" Text="123" />
+                  <Enumeration  Value="124" Id="%ENID%" Text="124" />
+                  <Enumeration  Value="125" Id="%ENID%" Text="125" />
+                  <Enumeration  Value="126" Id="%ENID%" Text="126" />
+                  <Enumeration  Value="127" Id="%ENID%" Text="127" />
+                  <Enumeration  Value="128" Id="%ENID%" Text="128" />
+                  <Enumeration  Value="129" Id="%ENID%" Text="129" />
+                  <Enumeration  Value="130" Id="%ENID%" Text="130" />
+                  <Enumeration  Value="131" Id="%ENID%" Text="131" />
+                  <Enumeration  Value="132" Id="%ENID%" Text="132" />
+                  <Enumeration  Value="133" Id="%ENID%" Text="133" />
+                  <Enumeration  Value="134" Id="%ENID%" Text="134" />
+                  <Enumeration  Value="135" Id="%ENID%" Text="135" />
+                  <Enumeration  Value="136" Id="%ENID%" Text="136" />
+                  <Enumeration  Value="137" Id="%ENID%" Text="137" />
+                  <Enumeration  Value="138" Id="%ENID%" Text="138" />
+                  <Enumeration  Value="139" Id="%ENID%" Text="139" />
+                  <Enumeration  Value="140" Id="%ENID%" Text="140" />
+                  <Enumeration  Value="141" Id="%ENID%" Text="141" />
+                  <Enumeration  Value="142" Id="%ENID%" Text="142" />
+                  <Enumeration  Value="143" Id="%ENID%" Text="143" />
+                  <Enumeration  Value="144" Id="%ENID%" Text="144" />
+                  <Enumeration  Value="145" Id="%ENID%" Text="145" />
+                  <Enumeration  Value="146" Id="%ENID%" Text="146" />
+                  <Enumeration  Value="147" Id="%ENID%" Text="147" />
+                  <Enumeration  Value="148" Id="%ENID%" Text="148" />
+                  <Enumeration  Value="149" Id="%ENID%" Text="149" />
+                  <Enumeration  Value="150" Id="%ENID%" Text="150" />
+                  <Enumeration  Value="151" Id="%ENID%" Text="151" />
+                  <Enumeration  Value="152" Id="%ENID%" Text="152" />
+                  <Enumeration  Value="153" Id="%ENID%" Text="153" />
+                  <Enumeration  Value="154" Id="%ENID%" Text="154" />
+                  <Enumeration  Value="155" Id="%ENID%" Text="155" />
+                  <Enumeration  Value="156" Id="%ENID%" Text="156" />
+                  <Enumeration  Value="157" Id="%ENID%" Text="157" />
+                  <Enumeration  Value="158" Id="%ENID%" Text="158" />
+                  <Enumeration  Value="159" Id="%ENID%" Text="159" />
+                  <Enumeration  Value="160" Id="%ENID%" Text="160" />
+                  <Enumeration  Value="161" Id="%ENID%" Text="161" />
+                  <Enumeration  Value="162" Id="%ENID%" Text="162" />
+                  <Enumeration  Value="163" Id="%ENID%" Text="163" />
+                  <Enumeration  Value="164" Id="%ENID%" Text="164" />
+                  <Enumeration  Value="165" Id="%ENID%" Text="165" />
+                  <Enumeration  Value="166" Id="%ENID%" Text="166" />
+                  <Enumeration  Value="167" Id="%ENID%" Text="167" />
+                  <Enumeration  Value="168" Id="%ENID%" Text="168" />
+                  <Enumeration  Value="169" Id="%ENID%" Text="169" />
+                  <Enumeration  Value="170" Id="%ENID%" Text="170" />
+                  <Enumeration  Value="171" Id="%ENID%" Text="171" />
+                  <Enumeration  Value="172" Id="%ENID%" Text="172" />
+                  <Enumeration  Value="173" Id="%ENID%" Text="173" />
+                  <Enumeration  Value="174" Id="%ENID%" Text="174" />
+                  <Enumeration  Value="175" Id="%ENID%" Text="175" />
+                  <Enumeration  Value="176" Id="%ENID%" Text="176" />
+                  <Enumeration  Value="177" Id="%ENID%" Text="177" />
+                  <Enumeration  Value="178" Id="%ENID%" Text="178" />
+                  <Enumeration  Value="179" Id="%ENID%" Text="179" />
+                  <Enumeration  Value="180" Id="%ENID%" Text="180" />
+                  <Enumeration  Value="181" Id="%ENID%" Text="181" />
+                  <Enumeration  Value="182" Id="%ENID%" Text="182" />
+                  <Enumeration  Value="183" Id="%ENID%" Text="183" />
+                  <Enumeration  Value="184" Id="%ENID%" Text="184" />
+                  <Enumeration  Value="185" Id="%ENID%" Text="185" />
+                  <Enumeration  Value="186" Id="%ENID%" Text="186" />
+                  <Enumeration  Value="187" Id="%ENID%" Text="187" />
+                  <Enumeration  Value="188" Id="%ENID%" Text="188" />
+                  <Enumeration  Value="189" Id="%ENID%" Text="189" />
+                  <Enumeration  Value="190" Id="%ENID%" Text="190" />
+                  <Enumeration  Value="191" Id="%ENID%" Text="191" />
+                  <Enumeration  Value="192" Id="%ENID%" Text="192" />
+                  <Enumeration  Value="193" Id="%ENID%" Text="193" />
+                  <Enumeration  Value="194" Id="%ENID%" Text="194" />
+                  <Enumeration  Value="195" Id="%ENID%" Text="195" />
+                  <Enumeration  Value="196" Id="%ENID%" Text="196" />
+                  <Enumeration  Value="197" Id="%ENID%" Text="197" />
+                  <Enumeration  Value="198" Id="%ENID%" Text="198" />
+                  <Enumeration  Value="199" Id="%ENID%" Text="199" />
                 </TypeRestriction>
               </ParameterType>
 
@@ -255,11 +355,111 @@
                   <Enumeration  Value="97" Id="%ENID%" Text="97" />
                   <Enumeration  Value="98" Id="%ENID%" Text="98" />
                   <Enumeration  Value="99" Id="%ENID%" Text="99" />
+                  <Enumeration  Value="100" Id="%ENID%" Text="100"  />
+                  <Enumeration  Value="101" Id="%ENID%" Text="101" />
+                  <Enumeration  Value="102" Id="%ENID%" Text="102" />
+                  <Enumeration  Value="103" Id="%ENID%" Text="103" />
+                  <Enumeration  Value="104" Id="%ENID%" Text="104" />
+                  <Enumeration  Value="105" Id="%ENID%" Text="105" />
+                  <Enumeration  Value="106" Id="%ENID%" Text="106" />
+                  <Enumeration  Value="107" Id="%ENID%" Text="107" />
+                  <Enumeration  Value="108" Id="%ENID%" Text="108" />
+                  <Enumeration  Value="109" Id="%ENID%" Text="109" />
+                  <Enumeration  Value="110" Id="%ENID%" Text="110" />
+                  <Enumeration  Value="111" Id="%ENID%" Text="111" />
+                  <Enumeration  Value="112" Id="%ENID%" Text="112" />
+                  <Enumeration  Value="113" Id="%ENID%" Text="113" />
+                  <Enumeration  Value="114" Id="%ENID%" Text="114" />
+                  <Enumeration  Value="115" Id="%ENID%" Text="115" />
+                  <Enumeration  Value="116" Id="%ENID%" Text="116" />
+                  <Enumeration  Value="117" Id="%ENID%" Text="117" />
+                  <Enumeration  Value="118" Id="%ENID%" Text="118" />
+                  <Enumeration  Value="119" Id="%ENID%" Text="119" />
+                  <Enumeration  Value="120" Id="%ENID%" Text="120" />
+                  <Enumeration  Value="121" Id="%ENID%" Text="121" />
+                  <Enumeration  Value="122" Id="%ENID%" Text="122" />
+                  <Enumeration  Value="123" Id="%ENID%" Text="123" />
+                  <Enumeration  Value="124" Id="%ENID%" Text="124" />
+                  <Enumeration  Value="125" Id="%ENID%" Text="125" />
+                  <Enumeration  Value="126" Id="%ENID%" Text="126" />
+                  <Enumeration  Value="127" Id="%ENID%" Text="127" />
+                  <Enumeration  Value="128" Id="%ENID%" Text="128" />
+                  <Enumeration  Value="129" Id="%ENID%" Text="129" />
+                  <Enumeration  Value="130" Id="%ENID%" Text="130" />
+                  <Enumeration  Value="131" Id="%ENID%" Text="131" />
+                  <Enumeration  Value="132" Id="%ENID%" Text="132" />
+                  <Enumeration  Value="133" Id="%ENID%" Text="133" />
+                  <Enumeration  Value="134" Id="%ENID%" Text="134" />
+                  <Enumeration  Value="135" Id="%ENID%" Text="135" />
+                  <Enumeration  Value="136" Id="%ENID%" Text="136" />
+                  <Enumeration  Value="137" Id="%ENID%" Text="137" />
+                  <Enumeration  Value="138" Id="%ENID%" Text="138" />
+                  <Enumeration  Value="139" Id="%ENID%" Text="139" />
+                  <Enumeration  Value="140" Id="%ENID%" Text="140" />
+                  <Enumeration  Value="141" Id="%ENID%" Text="141" />
+                  <Enumeration  Value="142" Id="%ENID%" Text="142" />
+                  <Enumeration  Value="143" Id="%ENID%" Text="143" />
+                  <Enumeration  Value="144" Id="%ENID%" Text="144" />
+                  <Enumeration  Value="145" Id="%ENID%" Text="145" />
+                  <Enumeration  Value="146" Id="%ENID%" Text="146" />
+                  <Enumeration  Value="147" Id="%ENID%" Text="147" />
+                  <Enumeration  Value="148" Id="%ENID%" Text="148" />
+                  <Enumeration  Value="149" Id="%ENID%" Text="149" />
+                  <Enumeration  Value="150" Id="%ENID%" Text="150" />
+                  <Enumeration  Value="151" Id="%ENID%" Text="151" />
+                  <Enumeration  Value="152" Id="%ENID%" Text="152" />
+                  <Enumeration  Value="153" Id="%ENID%" Text="153" />
+                  <Enumeration  Value="154" Id="%ENID%" Text="154" />
+                  <Enumeration  Value="155" Id="%ENID%" Text="155" />
+                  <Enumeration  Value="156" Id="%ENID%" Text="156" />
+                  <Enumeration  Value="157" Id="%ENID%" Text="157" />
+                  <Enumeration  Value="158" Id="%ENID%" Text="158" />
+                  <Enumeration  Value="159" Id="%ENID%" Text="159" />
+                  <Enumeration  Value="160" Id="%ENID%" Text="160" />
+                  <Enumeration  Value="161" Id="%ENID%" Text="161" />
+                  <Enumeration  Value="162" Id="%ENID%" Text="162" />
+                  <Enumeration  Value="163" Id="%ENID%" Text="163" />
+                  <Enumeration  Value="164" Id="%ENID%" Text="164" />
+                  <Enumeration  Value="165" Id="%ENID%" Text="165" />
+                  <Enumeration  Value="166" Id="%ENID%" Text="166" />
+                  <Enumeration  Value="167" Id="%ENID%" Text="167" />
+                  <Enumeration  Value="168" Id="%ENID%" Text="168" />
+                  <Enumeration  Value="169" Id="%ENID%" Text="169" />
+                  <Enumeration  Value="170" Id="%ENID%" Text="170" />
+                  <Enumeration  Value="171" Id="%ENID%" Text="171" />
+                  <Enumeration  Value="172" Id="%ENID%" Text="172" />
+                  <Enumeration  Value="173" Id="%ENID%" Text="173" />
+                  <Enumeration  Value="174" Id="%ENID%" Text="174" />
+                  <Enumeration  Value="175" Id="%ENID%" Text="175" />
+                  <Enumeration  Value="176" Id="%ENID%" Text="176" />
+                  <Enumeration  Value="177" Id="%ENID%" Text="177" />
+                  <Enumeration  Value="178" Id="%ENID%" Text="178" />
+                  <Enumeration  Value="179" Id="%ENID%" Text="179" />
+                  <Enumeration  Value="180" Id="%ENID%" Text="180" />
+                  <Enumeration  Value="181" Id="%ENID%" Text="181" />
+                  <Enumeration  Value="182" Id="%ENID%" Text="182" />
+                  <Enumeration  Value="183" Id="%ENID%" Text="183" />
+                  <Enumeration  Value="184" Id="%ENID%" Text="184" />
+                  <Enumeration  Value="185" Id="%ENID%" Text="185" />
+                  <Enumeration  Value="186" Id="%ENID%" Text="186" />
+                  <Enumeration  Value="187" Id="%ENID%" Text="187" />
+                  <Enumeration  Value="188" Id="%ENID%" Text="188" />
+                  <Enumeration  Value="189" Id="%ENID%" Text="189" />
+                  <Enumeration  Value="190" Id="%ENID%" Text="190" />
+                  <Enumeration  Value="191" Id="%ENID%" Text="191" />
+                  <Enumeration  Value="192" Id="%ENID%" Text="192" />
+                  <Enumeration  Value="193" Id="%ENID%" Text="193" />
+                  <Enumeration  Value="194" Id="%ENID%" Text="194" />
+                  <Enumeration  Value="195" Id="%ENID%" Text="195" />
+                  <Enumeration  Value="196" Id="%ENID%" Text="196" />
+                  <Enumeration  Value="197" Id="%ENID%" Text="197" />
+                  <Enumeration  Value="198" Id="%ENID%" Text="198" />
+                  <Enumeration  Value="199" Id="%ENID%" Text="199" />
                 </TypeRestriction>
               </ParameterType>
 
               <ParameterType Id="%AID%_PT-ModuleChannel" Name="ModuleChannel">
-                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="99" />
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="199" />
               </ParameterType>
 
               <!-- Remove Compatibility Check
